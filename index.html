@@ -1,0 +1,181 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Special Message ❤️</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body{
+    background: linear-gradient(135deg,#0f172a,#1e293b);
+    overflow:hidden;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    color:white;
+}
+
+.container{
+    text-align:center;
+    z-index:10;
+    max-width:700px;
+    padding:30px;
+}
+
+.card{
+    background:rgba(255,255,255,0.08);
+    backdrop-filter: blur(10px);
+    border:1px solid rgba(255,255,255,0.1);
+    padding:40px;
+    border-radius:20px;
+    box-shadow:0 0 30px rgba(255,255,255,0.05);
+    animation:fadeIn 2s ease;
+}
+
+h1{
+    margin-bottom:20px;
+    font-size:2rem;
+}
+
+#typing{
+    min-height:80px;
+    line-height:1.8;
+    font-size:1.1rem;
+}
+
+button{
+    margin-top:25px;
+    padding:12px 25px;
+    border:none;
+    border-radius:30px;
+    background:#ff4d6d;
+    color:white;
+    cursor:pointer;
+    font-size:1rem;
+    transition:.3s;
+}
+
+button:hover{
+    transform:scale(1.05);
+}
+
+.hidden{
+    display:none;
+}
+
+.final-message{
+    margin-top:25px;
+    font-size:1.15rem;
+    animation:fadeIn 2s ease;
+}
+
+.heart{
+    position:absolute;
+    color:#ff4d6d;
+    animation:float 10s linear infinite;
+}
+
+@keyframes float{
+    from{
+        transform:translateY(100vh);
+        opacity:0;
+    }
+    20%{
+        opacity:1;
+    }
+    to{
+        transform:translateY(-100px);
+        opacity:0;
+    }
+}
+
+@keyframes fadeIn{
+    from{
+        opacity:0;
+        transform:translateY(20px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <div class="card">
+        <h1>System Message For Bubah ❤️</h1>
+
+        <p id="typing"></p>
+
+        <button onclick="showMessage()">
+            Run Mood Recovery
+        </button>
+
+        <div id="message" class="final-message hidden">
+            🌷 Hey you.<br><br>
+
+            I know today might not be your best day, and that's okay.<br>
+            You don't have to force a smile or pretend everything is fine.<br><br>
+
+            Just remember that you're stronger than you think, more appreciated than you realize, and way more special than you give yourself credit for.<br><br>
+
+            Take it one moment at a time. The bad feelings won't last forever.<br><br>
+
+            And if today is being difficult, then let me officially file a complaint against it. ❤️
+        </div>
+    </div>
+</div>
+
+<script>
+const text =
+"Scanning mood status... ✓ User detected... ✓ Beautiful as always... ✓ Important... ✓ Worth caring about...";
+
+let i = 0;
+
+function typeWriter(){
+    if(i < text.length){
+        document.getElementById("typing").innerHTML += text.charAt(i);
+        i++;
+        setTimeout(typeWriter,40);
+    }
+}
+
+typeWriter();
+
+function showMessage(){
+    document.getElementById("message").classList.remove("hidden");
+}
+
+function createHeart(){
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML = "❤";
+
+    heart.style.left = Math.random()*100 + "vw";
+    heart.style.fontSize = (Math.random()*20 + 15) + "px";
+
+    document.body.appendChild(heart);
+
+    setTimeout(()=>{
+        heart.remove();
+    },10000);
+}
+
+setInterval(createHeart,400);
+</script>
+
+</body>
+</html>
+```
